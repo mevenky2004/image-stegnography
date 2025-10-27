@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Encode Hidden Message</h2>
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+{% if success %}
+    <div class="success">{{ success }}</div>
+{% endif %}
+
+<div class="encode-container">
+    <div class="upload-section">
+        <h3>1. Upload Image</h3>
+        <form id="uploadForm" action="{{ url_for('encode') }}" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="image">Select Image:</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message to Hide:</label>
+                <textarea id="message" name="message" rows="4" placeholder="Enter your secret message here..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="receiver">Receiver (optional for direct messaging):</label>
+                <select id="receiver" name="receiver">
+                    <option value="">None (Save for later)</option>
+                    {% for user in users %}
+                        {% if user != session['user'] %}
+                            <option value="{{ user }}">{{ user }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" id="encodeBtn">Encode Message</button>
+        </form>
+    </div>
+
+    <div class="preview-section">
+        <h3>2. Preview</h3>
+        <div id="imagePreview" class="preview-container">
+            <p>No image uploaded yet</p>
+        </div>
+        <div id="messagePreview" class="preview-container">
+            <p>No message entered yet</p>
+        </div>
+    </div>
+
+    <div class="download-section">
+        <h3>3. Download Encoded Image</h3>
+        <div id="downloadContainer" class="preview-container">
+            <p>Upload an image and enter a message to see the encoded result</p>
+        </div>
+    </div>
+</div>
+
+<div class="instructions">
+    <h3>How It Works</h3>
+    <ol>
+        <li>Upload an image (JPG, PNG, etc.)</li>
+        <li>Enter your secret message</li>
+        <li>Optionally select a receiver</li>
+        <li>Click "Encode Message" to process</li>
+        <li>Download the encoded image</li>
+        <li>Send the image to your intended recipient</li>
+    </ol>
+    <p><strong>Security Note:</strong> Messages are encrypted before being hidden in the image.</p>
+</div>
+{% endblock %}
